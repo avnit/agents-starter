@@ -243,3 +243,26 @@ Your agent is live on Cloudflare's global network. Messages persist in SQLite, s
 ## License
 
 MIT
+
+<!-- ARCH-DIAGRAM:START -->
+
+## Architecture
+
+> Auto-generated architecture diagram. See [`docs/context-map.md`](docs/context-map.md) for the full context map (core application, containers/cloud, and database connections).
+
+```mermaid
+flowchart TD
+  User([User / Client])
+  UI["Frontend<br/>React"]
+  App["agents-starter<br/><small>server.ts</small><br/>Express / Node"]
+  DB0[("SQLite")]
+  SVC0["Cloudflare Workers"]
+  Deploy["Cloudflare Workers"]
+  User --> UI
+  UI --> App
+  App --> DB0
+  App --> SVC0
+  App -.deploy.-> Deploy
+```
+
+<!-- ARCH-DIAGRAM:END -->
